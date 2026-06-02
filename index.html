@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-fluid py-4 px-md-5">
+        <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary">
+            <div class="d-flex align-items-center">
+                <div class="icon-box me-3">
+                    <i class="fa-solid fa-wallet text-white fs-4"></i>
+                </div>
+                <div>
+                    <h1 class="h3 mb-0 text-white fw-bold">Smart Expense Tracker</h1>
+                    <small class="text-muted">Take control of your monthly finances</small>
+                </div>
+            </div>
+            <button id="exportCsvBtn" class="btn btn-emerald-outline">
+                <i class="fa-solid fa-file-csv me-2"></i>Export CSV
+            </button>
+        </header>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-5">
+                <div class="glass-card p-4 mb-4">
+                    <h5 class="card-title mb-3 text-emerald"><i class="fa-solid fa-piggy-bank me-2"></i>Set Budget</h5>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text">$</span>
+                        <input type="number" id="budgetInput" class="form-control bg-dark-input text-white" placeholder="Enter Monthly Budget" value="2000">
+                        <button class="btn btn-emerald" id="saveBudgetBtn">Update</button>
+                    </div>
+                    <div class="mt-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="text-muted">Budget Spent</span>
+                            <span id="budgetPercentText" class="fw-bold">0%</span>
+                        </div>
+                        <div class="progress progress-custom">
+                            <div id="budgetProgressBar" class="progress-bar bg-emerald" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4">
+                    <h5 class="card-title mb-3 text-emerald"><i class="fa-solid fa-plus me-2"></i>Add Expense</h5>
+                    <form id="expenseForm">
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Expense Name</label>
+                            <input type="text" id="expenseName" class="form-control bg-dark-input text-white" placeholder="Groceries, Rent, Coffee..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Amount ($)</label>
+                            <input type="number" id="expenseAmount" step="0.01" class="form-control bg-dark-input text-white" placeholder="0.00" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Category</label>
+                            <select id="expenseCategory" class="form-select bg-dark-input text-white" required>
+                                <option value="Housing">Housing</option>
+                                <option value="Food">Food</option>
+                                <option value="Transportation">Transportation</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-emerald w-100 py-2 mt-2">
+                            <i class="fa-solid fa-circle-plus me-2"></i>Add Expense
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-md-7">
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-4">
+                        <div class="glass-card p-3 text-center border-left-emerald">
+                            <small class="text-muted d-block text-uppercase fw-semibold">Total Budget</small>
+                            <span class="fs-3 fw-bold text-white" id="statBudget">$2,000.00</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="glass-card p-3 text-center border-left-rose">
+                            <small class="text-muted d-block text-uppercase fw-semibold">Total Spent</small>
+                            <span class="fs-3 fw-bold text-white" id="statSpent">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="glass-card p-3 text-center border-left-blue">
+                            <small class="text-muted d-block text-uppercase fw-semibold">Remaining</small>
+                            <span class="fs-3 fw-bold text-white" id="statRemaining">$2,000.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="glass-card p-4 h-100 d-flex flex-column align-items-center justify-content-center">
+                            <h5 class="card-title w-100 text-start mb-3 text-emerald"><i class="fa-solid fa-chart-pie me-2"></i>Breakdown</h5>
+                            <div class="chart-container" style="position: relative; height:220px; width:220px;">
+                                <canvas id="expenseChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="glass-card p-4 h-100">
+                            <h5 class="card-title mb-3 text-emerald"><i class="fa-solid fa-list me-2"></i>Transactions</h5>
+                            <div class="table-responsive" style="max-height: 220px; overflow-y: auto;">
+                                <table class="table table-dark table-hover table-borderless align-middle mb-0 text-white">
+                                    <thead>
+                                        <tr class="text-muted border-bottom border-secondary">
+                                            <th>Name</th>
+                                            <th>Category</th>
+                                            <th>Amount</th>
+                                            <th class="text-end">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="expenseList">
+                                        <!-- Dynamic rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

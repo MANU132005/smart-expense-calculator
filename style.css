@@ -1,0 +1,64 @@
+:root {
+    --bg-slate: #0f172a;
+    --bg-card: #1e293b;
+    --emerald-green: #10b981;
+    --emerald-hover: #059669;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+body {
+    background-color: var(--bg-slate);
+    color: #f8fafc;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+.icon-box {
+    background: linear-gradient(135deg, var(--emerald-green), #06b6d4);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+}
+.text-emerald { color: var(--emerald-green) !important; }
+.glass-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+.glass-card:hover {
+    transform: translateY(-2px);
+}
+.bg-dark-input {
+    background-color: #0f172a !important;
+    border: 1px solid var(--border-color) !important;
+    color: #f8fafc !important;
+    border-radius: 10px;
+}
+.bg-dark-input:focus {
+    border-color: var(--emerald-green) !important;
+    box-shadow: 0 0 0 0.25rem rgba(16, 185, 129, 0.2) !important;
+}
+.btn-emerald {
+    background-color: var(--emerald-green);
+    border: none;
+    color: white;
+    border-radius: 10px;
+}
+.btn-emerald:hover { background-color: var(--emerald-hover); }
+.btn-emerald-outline {
+    background: transparent;
+    border: 1px solid var(--emerald-green);
+    color: var(--emerald-green);
+    border-radius: 10px;
+    padding: 6px 16px;
+}
+.btn-emerald-outline:hover { background-color: var(--emerald-green); color: white; }
+.progress-custom { background-color: #0f172a; height: 10px; border-radius: 5px; }
+.border-left-emerald { border-left: 5px solid var(--emerald-green); }
+.border-left-rose { border-left: 5px solid #f43f5e; }
+.border-left-blue { border-left: 5px solid #3b82f6; }
+.btn-delete { background: transparent; border: none; color: #f43f5e; }
+.btn-delete:hover { color: #e11d48; }
